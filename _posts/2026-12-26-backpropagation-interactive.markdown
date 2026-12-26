@@ -1,15 +1,14 @@
 ---
 layout: post
 title: "A numerical example of backpropagation"
-subtitle: "An interactive walk through one training step of a tiny neural network"
+description: "An interactive, step-by-step numerical example of backpropagation: forward pass, loss, gradients and weight update in a tiny neural network."
 categories: software
-header-img: ""
 ---
 
 <link rel="stylesheet" href="{{ "/assets/js/backprop/network.css" | relative_url }}?v={{ site.time | date: "%s" }}">
 
 This post aims to give a very simple numerical example of backpropagation in a neural network.
-Backpropagation is the algorithm behind the training of every neural network you know, including LLMs. There's some math behind it, but I find it useful to also look at small practical examples to understand how it works, step by step.
+Backpropagation is the algorithm behind the training of every neural network you know, including LLMs (see my post on [attention in transformers]({% post_url 2023-07-18-attention-details %})). There's some math behind it, but I find it useful to also look at small practical examples to understand how it works, step by step.
 
 *AI disclaimer: I used AI to build the interactive figures and to rewrite some sentences. The words in this post are mine.*
 

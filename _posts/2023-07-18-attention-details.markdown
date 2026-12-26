@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "Attention in transformers"
-subtitle: ""
+description: "How attention works in transformers, step by step: query, key and value, scaled dot-product, self-attention, cross-attention and multi-head attention."
 date: 2023-07-18
 categories: software
-header-img: ""
+image: /assets/images/attention/self-attention.png
 ---
 
 An explanation of the implementation of attention in Transformers as described in ["Attention is all you need" by Vaswani et al](https://arxiv.org/abs/1706.03762).
@@ -22,6 +22,8 @@ In machine learning, a transformer refers to a type of deep learning model archi
 As described in [Wikipedia](https://en.wikipedia.org/wiki/Attention_(machine_learning)),
 
 > Attention is a technique that is meant to mimic cognitive attention. This effect enhances some parts of the input data while diminishing other parts—the motivation being that the network should devote more focus to the important parts of the data. Learning which part of the data is more important than another depends on the context, and this is trained by gradient descent. 
+
+For how that training works, see my [numerical example of backpropagation]({% post_url 2026-12-26-backpropagation-interactive %}).
 
 ## The idea of attention
 
@@ -42,7 +44,7 @@ $$ [x_1, x_2, x_3] $$
 
 For the sake of example, let's say we have an embedding space of dimension 4. Our embedding sequence looks something like:
 
-![assets/images/attention/embeddings.png](/assets/images/attention/embeddings.png){: width="200" style="display:block; margin-left:auto; margin-right:auto" }
+![Embedding matrix with three rows, x1 to x3, and four columns](/assets/images/attention/embeddings.png){: width="200" style="display:block; margin-left:auto; margin-right:auto" }
 *<center>Figure 1. Embedding matrix X of the example sentence.</center>*
 
 
@@ -52,12 +54,12 @@ For the sake of example, let's say we have an embedding space of dimension 4. Ou
 The sequence of embedding vectors is split into 3 processing paths, that we call Query (`Q`), Key (`K`) and Values (`V`).
 Each embedding vector, like $$ x_1 $$, produces 3 vectors:
 
-![assets/images/attention/q1k1v1.png](/assets/images/attention/q1k1v1.png)
+![Query, key and value vectors q1, k1 and v1, each with four values](/assets/images/attention/q1k1v1.png)
 *<center>Figure 2. Query, Key and Value vectors for one word.</center>*
 
 Note that the dimensions of $$ q_1 $$ and $$ k_1 $$ have to be the same - we call it $$d_k$$ - because of dot product, but it doesn't have to be the same as the embedding dimension. The dimension $$d_v$$ of $$ v_1 $$ has to be the dimension of the output, but we'll come back to that later. For the sake of simplicity, all dimensions are kept to 4 here, same as the embeddings.
 
-![assets/images/attention/qkv.png](/assets/images/attention/qkv.png){: width="250" style="display:block; margin-left:auto; margin-right:auto" }
+![Q, K and V matrices, each made of three stacked vectors](/assets/images/attention/qkv.png){: width="250" style="display:block; margin-left:auto; margin-right:auto" }
 *<center>Figure 3. Q, K and V as matrices.</center>*
 
 The terms key, query and value are taken from relational database systems / information retrieval and are possibly misleading.
@@ -82,7 +84,7 @@ Which we can write with matrix multiplication using *transpose* as:
 
 $$ \text{similarity} = Q K^T \\ $$
 
-![assets/images/attention/similarity1.png](/assets/images/attention/similarity1.png){: width="500" style="display:block; margin-left:auto; margin-right:auto" }
+![Query vector q1 multiplied by the transposed key matrix gives the similarity vector](/assets/images/attention/similarity1.png){: width="500" style="display:block; margin-left:auto; margin-right:auto" }
 *<center>Figure 4. Using matrix multiplication and transpose to parallelise dot-product.</center>*
 
 The use of matrix multiplication and transpose for the dot-product operation is why the Scaled Dot-Product Attention is a type of multiplicative attention.
@@ -110,7 +112,7 @@ $$ \text{context} = \text{soft_weights} * V $$
 
 $$ \text{context} = \text{softmax}(\frac{Q K^T}{\sqrt{d_k}}) V $$
 
-![assets/images/attention/context.png](/assets/images/attention/context.png){: width="500" style="display:block; margin-left:auto; 
+![Soft weights matrix multiplied by V gives the context matrix](/assets/images/attention/context.png){: width="500" style="display:block; margin-left:auto; 
 margin-right:auto" }
 *<center>Figure 5. Last step of attention, context by multiplying soft_weights and V.</center>*
 
@@ -122,7 +124,7 @@ And that's how attention works in transformers!
 We usually call *self-attention* attention where K, Q and V are all computed from the same embeddings (same input).
 Self-attention is used in text generation models, like ChatGPT, where the model uses the current sequence to generate the next token.
 
-![assets/images/attention/self-attention.png](/assets/images/attention/self-attention.png){: width="400" style="display:block; margin-left:auto; margin-right:auto" }
+![Self-attention diagram where Q, K and V all come from the same embedding](/assets/images/attention/self-attention.png){: width="400" style="display:block; margin-left:auto; margin-right:auto" }
 *<center>Figure 6. Self-attention.</center>*
 
 
@@ -132,7 +134,7 @@ Self-attention is used in text generation models, like ChatGPT, where the model 
 *Cross-attention* is attention where (K,Q) and V are computed from two separate inputs. K and Q are always computed on the same input, although obtained through different linear transformations.
 Cross attention is used in translation tasks, where K and Q come from the input embedding and V comes from the translated text embedding.
 
-![assets/images/attention/cross-attention.png](/assets/images/attention/cross-attention.png){: width="400" style="display:block; margin-left:auto; margin-right:auto" }
+![Cross-attention diagram where Q, K and V come from two separate embeddings](/assets/images/attention/cross-attention.png){: width="400" style="display:block; margin-left:auto; margin-right:auto" }
 *<center>Figure 7. Cross-attention.</center>*
 
 
@@ -144,7 +146,7 @@ In multi-head attention, we parallelise attention so that each head focuses on d
 
 > We found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional output values. These are concatenated and once again projected, resulting in the final values
 
-![assets/images/attention/multi-head-attention.png](/assets/images/attention/multi-head-attention.png){: width="250" style="display:block; margin-left:auto; 
+![Multi-head attention diagram with parallel scaled dot-product attention heads, then concat and linear layers](/assets/images/attention/multi-head-attention.png){: width="250" style="display:block; margin-left:auto; 
 margin-right:auto" }
 *<center>Figure 8. Multi-head attention.</center>*
 

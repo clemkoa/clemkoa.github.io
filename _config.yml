@@ -19,6 +19,7 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Clement Joudet - blog
+author: Clement Joudet
 description: >- # this means to ignore newlines until "baseurl:"
   Personal blog about machine learning, software and tech.
 baseurl: "" # the subpath of your site, e.g. /blog
@@ -31,6 +32,7 @@ github_username: clemkoa
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
 
 # Exclude from processing.
 # The following items will not be processed, by default.

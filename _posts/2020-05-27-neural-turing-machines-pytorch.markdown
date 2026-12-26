@@ -3,8 +3,8 @@ layout: post
 title: "Implementing neural turing machines in pytorch"
 date: 2020-05-27
 categories: paper
-subtitle: "Reproducing results from Neural Turing Machines, a different type of neural network that has access to a memory bank."
-header-img: "assets/images/ntm/memory_during_copy.png"
+description: "Reproducing results from Neural Turing Machines, a different type of neural network that has access to a memory bank."
+image: /assets/images/ntm/memory_during_copy.png
 ---
 
 A feed-forward neural network doesn't have memory. It receives an input and gives back an output, but it has no way to remember anything by itself.
@@ -161,7 +161,7 @@ It is definitely worth spending a few hours reading and re-reading that section 
 
 #### 3. Adam is safe but RMSProp is better here
 
-When implementing neural nets, I try to follow some [principles/recipe](https://clemkoa.github.io/dental/2019/08/18/neural-network-implementation-principles.html) to keep complexity at a reasonable level.
+When implementing neural nets, I try to follow some [principles/recipe]({% post_url 2019-08-18-neural-network-implementation-principles %}) to keep complexity at a reasonable level.
 Among them was using Adam as the optimiser, especially for RNNs. Andrej Karpathy said [here](https://karpathy.github.io/2019/04/25/recipe/) that Adam is safe in the early stages of setting baselines.
 
 While that's true, Adam was sometimes really slow to make the model converge perfectly.

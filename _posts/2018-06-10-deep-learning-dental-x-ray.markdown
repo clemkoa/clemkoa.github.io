@@ -1,13 +1,13 @@
 ---
 layout: post
 title: "Deep learning object detection on dental x-rays"
-subtitle: "Detecting tooth, restorations, implants and more on dental x-rays with deep learning."
+description: "Detecting restorations, endodontic treatments and implants on panoramic dental x-rays with the Tensorflow Object Detection API."
 date: 2018-06-10
 categories: dental
-header-img: "assets/images/dental/dental-preview.png"
+image: /assets/images/dental/dental-preview.jpg
 ---
 
-![assets/images/dental/dental-preview.png](/assets/images/dental/dental-preview.png)
+![Panoramic dental x-ray with restorations and endodontic treatments detected by the model](/assets/images/dental/dental-preview.jpg)
 
 As the interest in AI and deep learning keeps growing, we see more and more practical applications, especially in healthcare where breakthroughs could be revolutionary. I teamed up with Dr Arthur Fourcade, an oral surgeon who made his thesis on CNNs applied to medical imagery. Our first project was to work on panoramic dental x-rays and apply a few models as a proof of concept.
 
@@ -31,7 +31,7 @@ Dataset features:
 - Average size of x-ray: 2900 * 1400 px
 - Classes: 933 endodontic, 2331 restorations and 145 implant occurrences. The number of implant occurrences is a bit low and makes it quite hard for the model to detect implants in an evaluation dataset. This can be countered with data augmentation techniques.
 
-![assets/images/dental/dental-annotation.png](/assets/images/dental/dental-annotation.png)
+![Panoramic dental x-ray with implants and restorations annotated by hand in VoTT](/assets/images/dental/dental-annotation.jpg)
 *<center>Example of annotations on VoTT</center>*
 
 ## Preprocessing
@@ -57,16 +57,18 @@ Results
 
 Here are some of the result outputs we have so far:
 
-![assets/images/dental/dental-example1.png](/assets/images/dental/dental-example1.png)
+![Model output on a dental x-ray with two restorations and one endodontic treatment detected](/assets/images/dental/dental-example1.jpg)
 
-![assets/images/dental/dental-example2.png](/assets/images/dental/dental-example2.png)
+![Model output on a dental x-ray with restorations detected on one side of the mouth](/assets/images/dental/dental-example2.jpg)
 
-![assets/images/dental/dental-example3.png](/assets/images/dental/dental-example3.png)
+![Model output on a dental x-ray with restorations, implants and an endodontic treatment detected](/assets/images/dental/dental-example3.jpg)
 
-![assets/images/dental/dental-example4.png](/assets/images/dental/dental-example4.png)
+![Model output on a dental x-ray with restorations detected on both sides of the mouth](/assets/images/dental/dental-example4.jpg)
 
 An example where the model is not working as well as intended
 
 You can find the code, without the dataset at the moment, here: [https://github.com/clemkoa/tooth-detection](https://github.com/clemkoa/tooth-detection)
 
 We are still working on this project, trying to improve accuracy as it was only a prototype. Any feedback is welcome!
+
+Update: I improved the model in a [follow-up post]({% post_url 2018-09-09-improving-deep-learning-dental-x-ray %}).

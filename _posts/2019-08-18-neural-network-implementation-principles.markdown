@@ -3,6 +3,7 @@ layout: post
 title: "Neural network implementation principles"
 date: 2019-08-18
 categories: dental
+description: "A few principles to implement neural networks from research papers better and faster, starting with reducing complexity."
 ---
 
 It’s easy to get lost or discouraged while implementing a neural net, especially from state-of-the-art papers. These models are complex, and I found myself stuck many times while trying to train one of them. Over time, I developed a few principles that help me implement neural net better and faster.
@@ -26,7 +27,7 @@ No need to get lost building the whole data pipeline when you don't have a clear
 
 #### 2. Train by overfitting
 
-Now you’re ready for back-propagation. While training, error sources are plenty: you can have issues in your dataset, your loss, or any mathematical operation you perform. You can have wrong parameters or initialisation that will prevent the network from learning properly. In order to reduce complexity, it’s important to focus on one thing at time. My plan is usually the following:
+Now you’re ready for [back-propagation]({% post_url 2026-12-26-backpropagation-interactive %}). While training, error sources are plenty: you can have issues in your dataset, your loss, or any mathematical operation you perform. You can have wrong parameters or initialisation that will prevent the network from learning properly. In order to reduce complexity, it’s important to focus on one thing at time. My plan is usually the following:
 
 - Start with only 1 sample that you selected. If the training doesn’t converge, you have big issues. Validate the NN output on the same sample as the training one. This way your training set is also your evaluation set, and you can focus on initialisation and meta-parameters.
 - Train with ~10 samples

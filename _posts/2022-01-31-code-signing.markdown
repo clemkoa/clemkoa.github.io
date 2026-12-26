@@ -1,10 +1,9 @@
 ---
 layout: post
 title: "Code signing process and artefacts"
-subtitle: ""
+description: "How code signing works, and what the artefacts involved contain."
 date: 2022-01-31
 categories: software
-header-img: ""
 ---
 
 I had to sign an electron package recently and got confused by the different artefacts required to sign some files.
